@@ -106,7 +106,7 @@ if ($method === 'POST') {
     requireRoles($staffRoles);
     $input = json_decode(file_get_contents('php://input'), true);
     $records = $input['records'] ?? [];
-    $date = $input['date'] ?? date('Y-m-d');
+    $date = !empty($input['date']) ? substr((string)$input['date'], 0, 10) : date('Y-m-d');
 
     if (empty($records) || !is_array($records)) {
         http_response_code(400);

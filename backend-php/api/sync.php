@@ -1424,9 +1424,9 @@ if ($action === 'push' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':sub' => $ex['subject'] ?? 'MATHEMATICS',
                         ':tm' => (float)($ex['total_marks'] ?? 100),
                         ':pm' => (float)($ex['passing_marks'] ?? 40),
-                        ':ed' => $ex['exam_date'] ?? date('Y-m-d'),
-                        ':st' => $ex['start_time'] ?? '08:00:00',
-                        ':etm' => $ex['end_time'] ?? '10:00:00',
+                        ':ed' => !empty($ex['exam_date']) ? substr((string)$ex['exam_date'], 0, 10) : date('Y-m-d'),
+                        ':st' => !empty($ex['start_time']) ? $ex['start_time'] : '08:00:00',
+                        ':etm' => !empty($ex['end_time']) ? $ex['end_time'] : '10:00:00',
                         ':trm' => $ex['term'] ?? 'TERM 2 2026',
                         ':ay' => $ex['academic_year'] ?? '2026',
                     ]);
@@ -1479,7 +1479,7 @@ if ($action === 'push' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':title' => $f['title'] ?? 'Tuition Fee',
                         ':total' => (float)($f['total_amount'] ?? 0),
                         ':paid' => (float)($f['paid_amount'] ?? 0),
-                        ':due' => $f['due_date'] ?? date('Y-m-d'),
+                        ':due' => !empty($f['due_date']) ? substr((string)$f['due_date'], 0, 10) : date('Y-m-d'),
                         ':st' => in_array($f['status'] ?? '', ['paid', 'partial', 'unpaid']) ? $f['status'] : 'unpaid',
                         ':rec' => $f['receipt_no'] ?? null
                     ]);
@@ -1507,8 +1507,8 @@ if ($action === 'push' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':cid' => (int)$tt['class_id'],
                         ':dow' => $dow,
                         ':pn' => (int)($tt['period_number'] ?? 1),
-                        ':st' => $tt['start_time'] ?? '08:00:00',
-                        ':et' => $tt['end_time'] ?? '08:40:00',
+                        ':st' => !empty($tt['start_time']) ? $tt['start_time'] : '08:00:00',
+                        ':et' => !empty($tt['end_time']) ? $tt['end_time'] : '08:40:00',
                         ':sub' => $tt['subject'] ?? 'MATHEMATICS',
                         ':rm' => $tt['room'] ?? null,
                         ':tch' => !empty($tt['teacher_id']) ? (int)$tt['teacher_id'] : null,
@@ -1543,14 +1543,14 @@ if ($action === 'push' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                             ':cname' => $lm['class_name'] ?? null,
                             ':tid' => (int)($lm['teacher_id'] ?? 1),
                             ':tname' => $lm['teacher_name'] ?? 'Instructor',
-                            ':due' => $lm['due_date'] ?? null,
+                            ':due' => !empty($lm['due_date']) ? substr((string)$lm['due_date'], 0, 10) : null,
                             ':pts' => isset($lm['max_points']) ? (float)$lm['max_points'] : null,
                             ':att_name' => $lm['attachment_name'] ?? null,
                             ':att_sz' => $lm['attachment_size'] ?? null,
                             ':att_typ' => $lm['attachment_type'] ?? 'application/pdf',
                             ':ay' => $lm['academic_year'] ?? '2026',
                             ':trm' => $lm['term'] ?? 'TERM 2 2026',
-                            ':created' => $lm['created_at'] ?? date('Y-m-d H:i:s')
+                            ':created' => !empty($lm['created_at']) ? date('Y-m-d H:i:s', strtotime((string)$lm['created_at']) ?: time()) : date('Y-m-d H:i:s')
                         ]);
                     }
                 }
@@ -1575,7 +1575,7 @@ if ($action === 'push' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':stuid' => (int)$sub['student_id'],
                         ':sname' => $sub['student_name'] ?? '',
                         ':adm' => $sub['admission_no'] ?? '',
-                        ':subat' => $sub['submitted_at'] ?? date('Y-m-d H:i:s'),
+                        ':subat' => !empty($sub['submitted_at']) ? date('Y-m-d H:i:s', strtotime((string)$sub['submitted_at']) ?: time()) : date('Y-m-d H:i:s'),
                         ':stext' => $sub['submission_text'] ?? null,
                         ':aname' => $sub['attachment_name'] ?? null,
                         ':asize' => $sub['attachment_size'] ?? null,

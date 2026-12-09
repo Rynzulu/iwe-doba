@@ -156,7 +156,7 @@ if ($method === 'POST') {
     $title = trim($input['title'] ?? 'School Tuition Fee');
     $total_amount = (float)($input['total_amount'] ?? 0);
     $paid_amount = max(0.0, (float)($input['paid_amount'] ?? 0));
-    $due_date = $input['due_date'] ?? date('Y-m-d', strtotime('+30 days'));
+    $due_date = !empty($input['due_date']) ? substr((string)$input['due_date'], 0, 10) : date('Y-m-d', strtotime('+30 days'));
 
     if ($student_id <= 0 || $total_amount <= 0) {
         http_response_code(400);

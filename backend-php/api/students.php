@@ -86,7 +86,7 @@ if ($method === 'POST') {
     $first_name = trim($input['first_name'] ?? '');
     $last_name = trim($input['last_name'] ?? '');
     $gender = in_array($input['gender'] ?? '', ['Male', 'Female', 'Other'], true) ? $input['gender'] : 'Male';
-    $dob = $input['dob'] ?? date('Y-m-d');
+    $dob = !empty($input['dob']) ? substr((string)$input['dob'], 0, 10) : date('Y-m-d');
     $class_id = !empty($input['class_id']) ? (int)$input['class_id'] : null;
     $parent_id = !empty($input['parent_id']) ? (int)$input['parent_id'] : null;
     $admission_no = trim($input['admission_no'] ?? ('STU-' . time()));
